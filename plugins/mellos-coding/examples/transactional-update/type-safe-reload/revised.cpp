@@ -49,6 +49,11 @@ public:
 
     NonEmptyString GetName() const noexcept { return Name; }
 
+    Resource(const Resource&) = delete;
+    Resource& operator=(const Resource&) = delete;
+    Resource(Resource&&) noexcept = default;
+    Resource& operator=(Resource&&) noexcept = default;
+
 private:
     explicit Resource(NonEmptyString InName) : Name(InName) {}
 
@@ -87,4 +92,6 @@ int main()
     if (std::optional<Resource> Next = Resource::Load(Disk, "Missing"))
         Obj.Reload(std::move(*Next));
     Obj.Print();
+
+    // Compile error: Object Copied = Obj;
 }
