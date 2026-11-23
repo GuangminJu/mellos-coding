@@ -67,7 +67,7 @@ public:
 
     void Reload(Resource Next) noexcept { std::swap(Current, Next); }
 
-    void Print() const { std::cout << "Current Resource: " << Current.GetName().Get() << '\n'; }
+    void Print(std::ostream& Out) const { Out << "Current Resource: " << Current.GetName().Get() << '\n'; }
 
 private:
     Resource Current;
@@ -82,16 +82,16 @@ int main()
         return 1;
 
     Object Obj{std::move(*Initial)};
-    Obj.Print();
+    Obj.Print(std::cout);
 
     if (std::optional<Resource> Next = Resource::Load(Disk, "Resource_B"))
         Obj.Reload(std::move(*Next));
-    Obj.Print();
+    Obj.Print(std::cout);
 
     // Compile error: Resource::Load(Disk, "");
     if (std::optional<Resource> Next = Resource::Load(Disk, "Missing"))
         Obj.Reload(std::move(*Next));
-    Obj.Print();
+    Obj.Print(std::cout);
 
     // Compile error: Object Copied = Obj;
 }

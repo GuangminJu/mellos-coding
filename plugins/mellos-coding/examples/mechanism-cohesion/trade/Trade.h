@@ -12,6 +12,7 @@ public:
     enum class BuyResult
     {
         Bought,
+        NotTraded,
         OutOfStock,
         CustomerCannotAfford,
     };

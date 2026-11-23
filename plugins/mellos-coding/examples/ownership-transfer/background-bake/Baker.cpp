@@ -6,10 +6,10 @@ namespace mellos::example
 {
 Lightmap Baker::Bake(Scene Source)
 {
-    unsigned Lumens = 0;
+    Lumens Sum(0);
     for (const Light& Each : Source.GetLights())
-        Lumens += Each.Lumens;
-    return Lightmap{Lumens};
+        Sum = Sum + Each.Output;
+    return Lightmap{Sum};
 }
 
 std::future<Lightmap> Baker::BakeOnWorkerThread(Scene Source)

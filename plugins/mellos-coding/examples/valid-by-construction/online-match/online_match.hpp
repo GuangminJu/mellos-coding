@@ -1,9 +1,10 @@
 #pragma once
 
-#include <iostream>
 #include <optional>
+#include <ostream>
 #include <set>
 #include <string>
+#include <string_view>
 #include <utility>
 
 namespace mellos::example
@@ -20,16 +21,18 @@ private:
     std::string Value;
 };
 
-// Stands in for the real network: which hosts answer is decided outside the program.
+// Stands in for the real network: which hosts answer, and where sent data goes, is decided outside the program.
 class Network
 {
 public:
-    explicit Network(std::set<HostName> InReachable) : Reachable(std::move(InReachable)) {}
+    Network(std::set<HostName> InReachable, std::ostream& InWire) : Reachable(std::move(InReachable)), Wire(InWire) {}
 
     [[nodiscard]] bool CanReach(const HostName& Host) const { return Reachable.count(Host) > 0; }
+    void Transmit(const HostName& To, std::string_view Payload) const { Wire << To.Get() << " <- " << Payload << '\n'; }
 
 private:
     std::set<HostName> Reachable;
+    std::ostream& Wire;
 };
 
 class Position
@@ -52,15 +55,22 @@ public:
     {
         if (!Net.CanReach(Host))
             return std::nullopt;
-        return Connection(std::move(Host));
+        return Connection(Net, std::move(Host));
     }
 
-    void SendMove(Position To) const { std::cout << Host.Get() << " <- move " << To.ToString() << '\n'; }
+    void SendMove(Position To) const { Net.Transmit(Host, "move " + To.ToString()); }
 
 private:
-    explicit Connection(HostName InHost) : Host(std::move(InHost)) {}
+    Connection(const Network& InNet, HostName InHost) : Net(InNet), Host(std::move(InHost)) {}
 
+    const Network& Net;
     HostName Host;
+};
+
+struct Session
+{
+    const Connection& Link;
+    std::ostream& Screen;
 };
 
 class LevelName
@@ -92,25 +102,26 @@ private:
 class Player
 {
 public:
-    Player(const Connection& InLink, const Level& Map) : Link(InLink), Location(Map.GetSpawn()) {}
+    Player(Session InOnline, const Level& Map) : Online(InOnline), Location(Map.GetSpawn()) {}
 
     void Step()
     {
         Location = Location.Next();
-        Link.SendMove(Location);
+        Online.Link.SendMove(Location);
+        Online.Screen << "at " << Location.ToString() << '\n';
     }
 
     [[nodiscard]] Position GetLocation() const { return Location; }
 
 private:
-    const Connection& Link;
+    Session Online;
     Position Location;
 };
 
 class Match
 {
 public:
-    Match(const Connection& Link, Level InMap) : Map(std::move(InMap)), Hero(Link, Map) {}
+    Match(Session Online, Level InMap) : Map(std::move(InMap)), Hero(Online, Map) {}
 
     void Tick() { Hero.Step(); }
 

@@ -11,7 +11,7 @@ Trade::BuyResult Trade::Buy(Player& Customer, Shop& Store, Item Wanted)
 {
     const auto Found = Store.Listings.find(Wanted);
     if (Found == Store.Listings.end())
-        return BuyResult::OutOfStock;
+        return BuyResult::NotTraded;
 
     Listing& Offer = Found->second;
     const std::optional<Quantity> StockLeft = Offer.Stock.TakeOne();

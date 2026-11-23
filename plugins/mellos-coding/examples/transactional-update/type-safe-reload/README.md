@@ -19,7 +19,7 @@ An object replaces a held resource through Verify (read-only) → Prepare (build
 | **RAII ownership**: the old resource is released with the local after the swap. | [Reload](revised.cpp#L68) |
 | **Parse, don't validate**: `NonEmptyString` rejects empty literals at compile time, so nothing rechecks it; runtime strings stay the caller's business. | [NonEmptyString](revised.cpp#L7-L26), [counter-example](revised.cpp#L91) |
 | **No Primitive Obsession**: `Resource` stores and returns its `NonEmptyString`, so no raw string crosses its interface. | [Resource](revised.cpp#L50), [#L60](revised.cpp#L60) |
-| **Dependency injection over hardcoding**: which resources exist comes from an injected `Storage`; literals appear only in the demo data. | [Storage](revised.cpp#L28-L38), [Load](revised.cpp#L43-L46), [demo](revised.cpp#L78) |
+| **Dependency injection over hardcoding**: which resources exist comes from an injected `Storage`, and `Print` writes to the stream it is given, so `std::cout` is named only in `main`; literals appear only in the demo data. | [Storage](revised.cpp#L28-L38), [Load](revised.cpp#L43-L46), [Print](revised.cpp#L70), [demo](revised.cpp#L78), [#L85](revised.cpp#L85) |
 | **Runtime checks for runtime facts only**: `Load` asks only whether storage holds the resource, and failure is returned, not defaulted. | [Load](revised.cpp#L45-L46) |
 | **Comments only for what code cannot say**: one comment states that storage contents are decided outside the program, and two show calls that cannot compile. | [#L28](revised.cpp#L28), [#L91](revised.cpp#L91), [#L96](revised.cpp#L96) |
 
