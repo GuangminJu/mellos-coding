@@ -7,7 +7,7 @@ using namespace mellos::example;
 static void Print(const char* Step, const Player& Customer, const Shop& Store, std::ostream& Out)
 {
     Out << Step << ": player " << Customer.Purse.GetAmount() << "g/" << Customer.Bag.size()
-              << " items, shop " << Store.Till.GetAmount() << "g\n";
+        << " items, shop " << Store.Till.GetAmount() << "g\n";
 }
 
 int main()
