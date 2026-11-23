@@ -67,12 +67,6 @@ private:
     HostName Host;
 };
 
-struct Session
-{
-    const Connection& Link;
-    std::ostream& Screen;
-};
-
 class LevelName
 {
 public:
@@ -102,26 +96,25 @@ private:
 class Player
 {
 public:
-    Player(Session InOnline, const Level& Map) : Online(InOnline), Location(Map.GetSpawn()) {}
+    Player(const Connection& InLink, const Level& Map) : Link(InLink), Location(Map.GetSpawn()) {}
 
     void Step()
     {
         Location = Location.Next();
-        Online.Link.SendMove(Location);
-        Online.Screen << "at " << Location.ToString() << '\n';
+        Link.SendMove(Location);
     }
 
     [[nodiscard]] Position GetLocation() const { return Location; }
 
 private:
-    Session Online;
+    const Connection& Link;
     Position Location;
 };
 
 class Match
 {
 public:
-    Match(Session Online, Level InMap) : Map(std::move(InMap)), Hero(Online, Map) {}
+    Match(const Connection& Link, Level InMap) : Map(std::move(InMap)), Hero(Link, Map) {}
 
     void Tick() { Hero.Step(); }
 
