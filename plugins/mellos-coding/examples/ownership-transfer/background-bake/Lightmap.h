@@ -5,21 +5,9 @@
 
 namespace mellos::example
 {
-class Lumens
-{
-public:
-    constexpr explicit Lumens(unsigned InAmount) : Amount(InAmount) {}
-
-    [[nodiscard]] constexpr Lumens operator+(Lumens Other) const { return Lumens(Amount + Other.Amount); }
-    [[nodiscard]] constexpr unsigned GetAmount() const { return Amount; }
-
-private:
-    unsigned Amount;
-};
-
 struct Light
 {
-    Lumens Output;
+    unsigned Lumens;
 };
 
 class Scene
@@ -40,6 +28,6 @@ private:
 
 struct Lightmap
 {
-    Lumens Total;
+    unsigned Lumens;
 };
 } // namespace mellos::example
