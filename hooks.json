@@ -1,0 +1,11 @@
+{
+  "mellos-coding": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./plugins/mellos-coding/hooks/antigravity-session-start.mjs",
+        "timeout": 20
+      }
+    ]
+  }
+}

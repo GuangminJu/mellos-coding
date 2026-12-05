@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "mellos-coding",
+  "displayName": "Mellos Coding",
+  "version": "1.0.0",
+  "description": "Reference code cases listed at session start, so the AI consults them before writing code.",
+  "author": {
+    "name": "Mellos"
+  },
+  "homepage": "https://github.com/GuangminJu/mellos-coding",
+  "repository": "https://github.com/GuangminJu/mellos-coding",
+  "keywords": [
+    "coding-standards",
+    "examples",
+    "architecture",
+    "cpp"
+  ]
+}

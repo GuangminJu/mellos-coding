@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -98,36 +98,54 @@ function textBytes(lines) {
   return Buffer.byteLength(lines.join("\n") + "\n");
 }
 
-function bundleParts(cases) {
+function fitsPart(lines, added, maxLines) {
+  return textBytes(lines) + textBytes(added) <= partBudgetBytes && lines.length + added.length <= maxLines;
+}
+
+function bundleParts(cases, maxLines = Infinity) {
   const parts = [];
   let lines = null;
   for (const theCase of cases) {
     let section = lines && bundleCase(theCase, lines.length + 2);
-    if (!lines || textBytes(lines) + textBytes(section) > partBudgetBytes) {
+    if (!lines || !fitsPart(lines, section, maxLines)) {
       lines = partPreamble(parts.length + 1);
       parts.push(lines);
       section = bundleCase(theCase, lines.length + 2);
-      if (textBytes(lines) + textBytes(section) > partBudgetBytes)
-        throw new Error(`${theCase.id} alone exceeds the ${partBudgetBytes}-byte part budget`);
+      if (!fitsPart(lines, section, maxLines))
+        throw new Error(`${theCase.id} alone exceeds the ${partBudgetBytes}-byte / ${maxLines}-line part budget`);
     }
     lines.push(...section);
   }
   return parts.map((part) => part.join("\n") + "\n");
 }
 
-function writeParts(cases) {
-  return bundleParts(cases).map((text, index) => {
-    const path = join(pluginRoot, partName(index + 1));
+function removeStaleParts(outputDir, partCount) {
+  for (const entry of readdirSync(outputDir, { withFileTypes: true })) {
+    if (!entry.isFile())
+      continue;
+    const match = entry.name.match(/^cases\.bundle\.(\d+)\.md$/);
+    if (match && Number(match[1]) > partCount)
+      rmSync(join(outputDir, entry.name), { force: true });
+  }
+}
+
+function writeParts(cases, outputDir, maxLines) {
+  mkdirSync(outputDir, { recursive: true });
+  const parts = bundleParts(cases, maxLines);
+  const paths = parts.map((text, index) => {
+    const path = join(outputDir, partName(index + 1));
     const staging = `${path}.${process.pid}`;
     writeFileSync(staging, text);
     renameSync(staging, path);
     return path;
   });
+  removeStaleParts(outputDir, parts.length);
+  return paths;
 }
 
-export function sessionContext() {
+export function sessionContext({ outputDir = pluginRoot, maxLines = Infinity } = {}) {
   const cases = readCases();
-  const parts = writeParts(cases);
+  const parts = writeParts(cases, outputDir, maxLines);
   return [
     "The user keeps reference code cases showing how they want code designed (Mellos Coding).",
     "Before writing or changing any code, you must read the whole of each file below: together they hold the README and all code files of every case listed after them, and each README's links point to lines of its own file.",
