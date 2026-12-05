@@ -1,6 +1,6 @@
 # Mellos Coding
 
-Personal reference code cases for Claude Code and omp. At session start a hook lists every case with its title and when it applies; before writing code, the AI must read the README and all code files of every case. A blind comparison of five reading requirements found this one gave the best and most consistent code; once the cases grow too many to read in full, revisit it.
+Personal reference code cases for Claude Code and omp. At session start a hook lists every case with its title and when it applies, and writes every case's README and code files into a few `cases.bundle.<n>.md` parts beside `examples/`; before writing code, the AI must read every part in full. Each part stays under the size Claude Code's Read accepts in one call, and README links are rewritten to the part's own lines, so the AI reads the same text in a couple of calls instead of one call per file. A blind comparison of five reading requirements found this one gave the best and most consistent code; once the cases grow too many to read in full, revisit it.
 
 ## Cases
 

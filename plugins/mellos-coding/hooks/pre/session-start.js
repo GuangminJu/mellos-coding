@@ -1,4 +1,4 @@
-import { caseList } from "../cases.mjs";
+import { sessionContext } from "../cases.mjs";
 
 const CustomType = "mellos-coding.cases";
 
@@ -9,7 +9,7 @@ export default function sessionStart(pi) {
     if (ctx.sessionManager.getBranch().some((entry) => entry.type === "custom_message" && entry.customType === CustomType))
       return;
     pi.sendMessage(
-      { customType: CustomType, content: caseList(), display: false, attribution: "agent" },
+      { customType: CustomType, content: sessionContext(), display: false, attribution: "agent" },
       { deliverAs: "nextTurn" },
     );
   });

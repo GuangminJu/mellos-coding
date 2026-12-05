@@ -1,3 +1,4 @@
 .build/
 __pycache__/
 *.pyc
+plugins/mellos-coding/cases.bundle.*.md
