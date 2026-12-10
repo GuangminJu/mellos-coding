@@ -26,4 +26,4 @@ A client connects once, then plays a list of levels. Every object is usable from
 
 ## Illustrative only
 
-The network contents and the level data are demo choices, not business rules; the standard output stands in for the wire.
+The network contents and the level data are demo choices, not business rules; the standard output stands in for the wire. One file holds every type only to keep the demo on one page; in a project each type and mechanism gets its own file (see `file-boundaries/inventory-growth`).

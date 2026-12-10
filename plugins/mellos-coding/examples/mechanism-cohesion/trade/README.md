@@ -2,7 +2,7 @@
 
 **Applies when:** an operation mutates several objects, or inverse operations come in pairs.
 
-A trade mutates both `Player` and `Shop` and belongs to neither. Splitting it across the two classes leads to *Shotgun Surgery* and *Feature Envy*; here the whole mechanism lives in one `.h/.cpp` pair under one scope.
+A trade mutates both `Player` and `Shop` and belongs to neither. Splitting it across the two classes leads to *Shotgun Surgery* and *Feature Envy*; here the whole mechanism lives in one `.h/.cpp` pair under one scope, and only this mechanism: another mechanism gets its own pair (see `file-boundaries/inventory-growth`).
 
 | Layer | Files |
 |---|---|
@@ -29,7 +29,7 @@ A trade mutates both `Player` and `Shop` and belongs to neither. Splitting it ac
 | **Clear naming**: variables say what they are for (`Customer`, `Store`, `Wanted`), functions what they do (`Buy`, `Spend`, `TakeOne`), classes what they are responsible for (`Trade`, `Listing`). | [Trade.h#L30-L31](Trade.h#L30-L31), [Spend](Gold.h#L12), [Listing](Shop.h#L29-L33) |
 | **Minimal mutable state**: `Gold` and `Quantity` never mutate, every intermediate is `const`, and state changes only on the commit lines after every check has passed, so no change is implicit. | [Gold](Gold.h#L12-L20), [Trade.cpp#L17-L22](Trade.cpp#L17-L22), [commits](Trade.cpp#L26-L29) |
 
-Interactions with other mechanisms belong on the same page as well.
+Where a trade changes another mechanism's data, that change belongs on this page as well; the other mechanism's own operations stay in its own pair.
 
 ## Illustrative only
 

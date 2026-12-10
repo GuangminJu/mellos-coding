@@ -29,4 +29,4 @@ A successful compile is the best test, so every check the compiler can decide is
 
 ## Illustrative only
 
-The storage contents are demo data, not a business rule.
+The storage contents are demo data, not a business rule. One file holds every type only to keep the demo on one page; in a project each type and mechanism gets its own file (see `file-boundaries/inventory-growth`).

@@ -27,4 +27,4 @@ Under concurrent access, `End` reads must be consistent and result and resource 
 
 ## Illustrative only
 
-The `Total / 2` threshold is a demo choice, not a business rule.
+The `Total / 2` threshold is a demo choice, not a business rule. One file holds every type only to keep the demo on one page; in a project each type and mechanism gets its own file (see `file-boundaries/inventory-growth`).
