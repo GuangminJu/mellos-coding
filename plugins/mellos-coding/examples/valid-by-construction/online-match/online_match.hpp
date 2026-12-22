@@ -100,8 +100,9 @@ public:
 
     void Step()
     {
-        Location = Location.Next();
-        Link.SendMove(Location);
+        const Position Ahead = Location.Next();
+        Link.SendMove(Ahead);
+        Location = Ahead;
     }
 
     [[nodiscard]] Position GetLocation() const { return Location; }

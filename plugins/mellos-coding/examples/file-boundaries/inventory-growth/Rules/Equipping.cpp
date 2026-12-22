@@ -11,8 +11,8 @@ Equipping::EquipResult Equipping::Equip(Bag& Pack, Loadout& Gear, Item Wanted)
     if (!Rest)
         return EquipResult::NotCarried;
 
+    Unequip(*Rest, Gear);
     Pack = std::move(*Rest);
-    Unequip(Pack, Gear);
     Gear.Hand = Wanted;
     return EquipResult::Equipped;
 }

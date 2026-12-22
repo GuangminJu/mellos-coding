@@ -13,8 +13,8 @@ Crafting::CraftResult Crafting::Craft(Bag& Pack, const Recipe& Plan)
     if (!Rest)
         return CraftResult::MissingIngredients;
 
+    Rest->Add(Plan.Output, Count(1));
     Pack = std::move(*Rest);
-    Pack.Add(Plan.Output, Count(1));
     return CraftResult::Crafted;
 }
 } // namespace mellos::example

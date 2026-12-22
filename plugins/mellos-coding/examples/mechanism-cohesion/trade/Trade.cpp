@@ -23,10 +23,12 @@ Trade::BuyResult Trade::Buy(Player& Customer, Shop& Store, Item Wanted)
     if (!CustomerLeft)
         return BuyResult::CustomerCannotAfford;
 
+    std::multiset<Item> Purchase{Wanted};
+
     Customer.Purse = *CustomerLeft;
     Store.Till = Store.Till + Price;
     Offer.Stock = *StockLeft;
-    Customer.Bag.insert(Wanted);
+    Customer.Bag.merge(Purchase);
     return BuyResult::Bought;
 }
 
